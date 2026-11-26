@@ -29,7 +29,7 @@ def samples(X, y, per_class=10, seed=0):
             ax[c, j].imshow(_img(X[i]), cmap="gray_r")
             ax[c, j].set_xticks([]); ax[c, j].set_yticks([])
         ax[c, 0].set_ylabel(NAMES[c], rotation=0, labelpad=16, va="center")
-    fig.suptitle("Приклади знаків (рядок — клас)", y=0.995)
+    fig.suptitle("Приклади знаків (рядок = клас)", y=0.995)
     fig.tight_layout()
     return fig
 
@@ -45,7 +45,7 @@ def learning_curves(main):
             a.plot(h["val_loss"], label="validation loss")
             a.axvline(be - 1, color="gray", ls=":")
             a.plot(be - 1, h["val_loss"][be - 1], "ko")
-            a.set_title(f'Сценарій {sc} — {name} MLP ({row["hp"]})')
+            a.set_title(f'Сценарій {sc}: {name} MLP ({row["hp"]})')
             a.set_xlabel("епоха"); a.set_ylabel("log-loss"); a.legend()
     fig.tight_layout()
     return fig
